@@ -16,6 +16,8 @@ A PHP + MySQL school library management project with HTML, CSS and JavaScript.
 - XAMPP (Apache + PHP + MySQL)
 - PHP 8.0+ recommended
 - MySQL 5.7+ or MariaDB
+#DEMO VIDEO
+youtube:https://youtu.be/1tWKvy-2Go4
 
 ## Installation using XAMPP (Windows)
 1. Extract the `online_school_library` folder into `C:\xampp\htdocs\`.
