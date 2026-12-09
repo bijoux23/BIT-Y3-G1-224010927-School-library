@@ -1,0 +1,45 @@
+CREATE TABLE IF NOT EXISTS users (
+  user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','librarian') NOT NULL DEFAULT 'librarian',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS books (
+  book_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  isbn VARCHAR(30) NOT NULL UNIQUE,
+  title VARCHAR(200) NOT NULL,
+  author VARCHAR(160) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  copies INT UNSIGNED NOT NULL DEFAULT 1,
+  available_copies INT UNSIGNED NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CHECK (available_copies <= copies)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS students (
+  student_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  reg_number VARCHAR(50) NOT NULL UNIQUE,
+  full_name VARCHAR(160) NOT NULL,
+  class_name VARCHAR(80) NOT NULL,
+  email VARCHAR(160) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS loans (
+  loan_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  book_id INT UNSIGNED NOT NULL,
+  student_id INT UNSIGNED NOT NULL,
+  borrow_date DATE NOT NULL,
+  due_date DATE NOT NULL,
+  return_date DATE NULL,
+  fine DECIMAL(10,2) NOT NULL DEFAULT 0,
+  status ENUM('borrowed','returned') NOT NULL DEFAULT 'borrowed',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_loan_book FOREIGN KEY (book_id) REFERENCES books(book_id),
+  CONSTRAINT fk_loan_student FOREIGN KEY (student_id) REFERENCES students(student_id),
+  INDEX idx_loan_status(status),
+  INDEX idx_due_date(due_date)
+) ENGINE=InnoDB;
